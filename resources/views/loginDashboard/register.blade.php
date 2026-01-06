@@ -838,7 +838,7 @@
                                                 </div>
                                                 <button type="submit" class="btn btn-primary">Sign Up</button>
                                                 <p class="mt-3">
-                                                    Already have an Account <a href="{{ url('login') }}"
+                                                    Already have an Account <a href="{{ route('login') }}"
                                                         class="text-primary">Sign In</a>
                                                 </p>
                                             </form>
