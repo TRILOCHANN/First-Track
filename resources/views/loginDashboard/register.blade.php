@@ -585,6 +585,14 @@
             color: #fff;
         }
 
+        .signWithGoogle {
+            border: 1px solid black;
+            border-radius: 40px;
+            padding: 5px;
+            margin-left: 120px;
+        }
+
+
         @media screen and (min-width: 768px) {
             .apexcharts-toolbar {
                 /*opacity: 0;*/
@@ -836,12 +844,22 @@
                                                         </div>
                                                     </div> --}}
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Sign Up</button>
+                                                <div>
+                                                    <button type="submit" class="btn btn-primary">Sign Up</button>
+
+                                                </div>
+                                                <div class="signWithGoogle">
+                                                    <a href="{{ route('auth.google') }}" class="Googleimg"
+                                                        class="">
+                                                        <img src="{{ asset('assets/images/google.png') }}"
+                                                            alt=""> Sign in with Google</a>
+                                                </div>
                                                 <p class="mt-3">
                                                     Already have an Account <a href="{{ route('login') }}"
                                                         class="text-primary">Sign In</a>
                                                 </p>
                                             </form>
+
                                         </div>
                                     </div>
                                     <div class="col-lg-5 content-right">

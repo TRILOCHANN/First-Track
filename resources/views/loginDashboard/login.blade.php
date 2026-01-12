@@ -585,6 +585,19 @@
             color: #fff;
         }
 
+        .signWithGoogle {
+            border: 1px solid black;
+            border-radius: 40px;
+            padding: 5px;
+            margin-left: 120px;
+        }
+
+
+        .register {
+            margin-top: 10px;
+
+        }
+
         @media screen and (min-width: 768px) {
             .apexcharts-toolbar {
                 /*opacity: 0;*/
@@ -796,16 +809,27 @@
                                                                 for="customCheck1">Remember Me</label>
                                                         </div>
                                                     </div> --}}
-                                                    <div class="col-lg-6">
-                                                        <a href="{{ route('setNewPassword') }}"
+                                                    <div class="col-lg-12">
+                                                        <a href="{{ url('/send-reset-mail') }}"
                                                             class="text-primary float-right">Forgot
                                                             Password?</a>
                                                     </div>
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Sign In</button>
-                                                <p class="mt-3">
+                                                <div class="d-flex align-items-center gap-3 mt-3">
+
+                                                    <button type="submit" class="btn btn-primary px-4">Sign In</button>
+
+                                                    <div class="signWithGoogle">
+                                                        <a href="{{route('auth.google')}}" class="Googleimg" class="GoogleImg">
+                                                            <img src="{{ asset('assets/images/google.png') }}"
+                                                                alt=""> Sign in with Google</a>
+                                                    </div>
+
+                                                </div>
+                                                <div class="register">
                                                     Create an Account <a href="{{ route('register') }}"
                                                         class="text-primary">Sign Up</a>
+                                                </div>
                                                 </p>
                                             </form>
                                         </div>

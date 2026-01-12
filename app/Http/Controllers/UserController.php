@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Mail;
+use App\mail\SendForgotPassword;
+use App\Mail\SendForgotPassword as MailSendForgotPassword;
 
 class UserController extends Controller
 {
@@ -70,4 +74,18 @@ class UserController extends Controller
                 return redirect()->route('login')->with('success','Logout Successfully');
             }
 
+
+            // Forgot mail
+
+            public function sendForgotMail(Request $request){
+                $encryptEmail = Crypt::encryptString($request->email);
+                $link = route('user.forgot.password',['email'=> urlencode($encryptEmail)]);
+                Mail::to($request->email)->send(new MailSendForgotPassword($link));
+                return redirect()->route('login')->with('success','Check your email and reset your password');
+            }
+
+            public function UserForgotPassword($email){
+                $email = Crypt::decryptString(urldecode($email));
+                return view('mail.reset-password',compact('email')) ;
+            }
 }

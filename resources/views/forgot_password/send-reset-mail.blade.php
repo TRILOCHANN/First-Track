@@ -686,9 +686,64 @@
             height: 200%;
         }
     </style>
+    <style>
+        #toastBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 99999;
+        }
+
+        .toast {
+            min-width: 250px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: 500;
+            animation: slideIn 0.3s ease forwards;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .toast.success {
+            background: #28a745;
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        /* Slide In */
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Fade Out */
+        @keyframes fadeOut {
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+    </style>
 </head>
 
 <body class=" ">
+    <div id="toastBox"></div>
     <!-- loader Start -->
     <div id="loading" style="display: none;">
         <div id="loading-center">
@@ -706,53 +761,23 @@
                                 <div class="d-flex align-items-center auth-content">
                                     <div class="col-lg-7 align-self-center">
                                         <div class="p-3">
-                                            <h2 class="mb-2">Set password</h2>
-
-                                            <form action="" method="POST">
+                                            <h2 class="mb-2">Forgot Password</h2>
+                                            <form action="/send-forgot-mail" method="POST">
                                                 @csrf
                                                 <div class="row">
                                                     <div class="col-lg-12">
                                                         <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" type="hidden"
-                                                                placeholder=" " name="email" value="">
-                                                            {{-- <label>Email</label> --}}
+                                                            <input class="floating-input form-control" type="email"
+                                                                placeholder=" " name="email"
+                                                                value="{{ old('email') }}">
+                                                            <label>Email</label>
                                                             @error('email')
                                                                 <div class="text-danger small">{{ $message }}</div>
                                                             @enderror
                                                         </div>
                                                     </div>
-                                                    <div class="col-lg-12">
-                                                        <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" type="password"
-                                                                placeholder=" " name="password">
-                                                            <label>Password</label>
-                                                            @error('password')
-                                                                <span class=" text-danger small"> {{ $message }}</span>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-12">
-                                                        <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" type="password"
-                                                                placeholder=" " name="password_confirmation">
-                                                            <label>Confirm Password</label>
-                                                            @error('password_confirmation')
-                                                                <span class=" text-danger small">
-                                                                    {{ $message }}</span>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                    {{-- <div class="col-lg-6">
-                                                        <div class="custom-control custom-checkbox mb-3">
-                                                            <input type="checkbox" class="custom-control-input"
-                                                                id="customCheck1">
-                                                            <label class="custom-control-label control-label-1"
-                                                                for="customCheck1">Remember Me</label>
-                                                        </div>
-                                                    </div> --}}
-
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Update Password</button>
+                                                <button type="submit" class="btn btn-primary">Submit</button>
                                             </form>
                                         </div>
                                     </div>
@@ -791,6 +816,33 @@
         <polyline id="SvgjsPolyline1003" points="0,0"></polyline>
         <path id="SvgjsPath1004" d="M0 0 "></path>
     </svg>
+    <script>
+        function showToast(message, type = "success") {
+            let toastBox = document.getElementById("toastBox");
+
+            let toast = document.createElement("div");
+            toast.classList.add("toast", type);
+            toast.innerHTML = message;
+
+            toastBox.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = "fadeOut 0.5s forwards";
+                setTimeout(() => toast.remove(), 500);
+            }, 5000);
+        }
+    </script>
+
+    <script>
+        @if (session('success'))
+            showToast("{{ session('success') }}", "success");
+        @endif
+
+        @if (session('error'))
+            showToast("{{ session('error') }}", "error");
+        @endif
+    </script>
+
 </body>
 
 </html>
