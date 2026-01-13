@@ -585,6 +585,19 @@
             color: #fff;
         }
 
+        .signWithGoogle {
+            border: 1px solid black;
+            border-radius: 40px;
+            padding: 5px;
+            margin-left: 120px;
+        }
+
+
+        .register {
+            margin-top: 10px;
+
+        }
+
         @media screen and (min-width: 768px) {
             .apexcharts-toolbar {
                 /*opacity: 0;*/
@@ -755,35 +768,48 @@
         <section class="login-content">
             <div class="container">
                 <div class="row align-items-center justify-content-center height-self-center">
-                    <div class="col-lg-8">
+                    <div class="col-lg-4">
                         <div class="card auth-card">
                             <div class="card-body p-0">
                                 <div class="d-flex align-items-center auth-content">
-                                    <div class="col-lg-7 align-self-center">
-                                        <div class="p-3">
-                                            <h2 class="mb-2">Forgot Password</h2>
-                                            <form action="/send-forgot-mail" method="POST">
-                                                @csrf
-                                                <div class="row">
-                                                    <div class="col-lg-12">
-                                                        <div class="floating-label form-group">
-                                                            <input class="floating-input form-control" type="email"
-                                                                placeholder=" " name="email"
-                                                                value="{{ old('email') }}">
-                                                            <label>Email</label>
-                                                            @error('email')
-                                                                <div class="text-danger small">{{ $message }}</div>
-                                                            @enderror
-                                                        </div>
+                                    <div class="p-3">
+                                        <h2 class="mb-4" style="text-align: center">Set New Password</h2>
+                                        <form action="{{ url('/user-set-password') }}" method="POST">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-lg-12">
+                                                    <div class="floating-label form-group">
+                                                        <input class="floating-input form-control" type="hidden"
+                                                            placeholder="Email" name="email"
+                                                            value="{{ $email }}">
                                                     </div>
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Submit</button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-5 content-right">
-                                        <img src="{{ asset('assets/images/01.png') }}" class="img-fluid image-right"
-                                            alt="">
+
+                                                <div class="col-lg-12">
+                                                    <div class="floating-label form-group">
+                                                        <input class="floating-input form-control" type="password"
+                                                            placeholder="Password" name="password" value="">
+                                                        @error('password')
+                                                            <div class="text-danger small">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <div class="floating-label form-group">
+                                                        <input class="floating-input form-control" type="password"
+                                                            placeholder="Password" name="password_confirmation">
+                                                        @error('password')
+                                                            <span class=" text-danger small">
+                                                                {{ $message }}</span>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex align-items-center gap-3 mt-3">
+                                                <button type="submit" class="btn btn-primary px-4">Submit</button>
+                                            </div>
+                                        </form>
                                     </div>
                                 </div>
                             </div>

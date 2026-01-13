@@ -810,7 +810,7 @@
                                                         </div>
                                                     </div> --}}
                                                     <div class="col-lg-12">
-                                                        <a href="{{ url('/send-reset-mail') }}"
+                                                        <a href="{{ url('/forgot-password-fild') }}"
                                                             class="text-primary float-right">Forgot
                                                             Password?</a>
                                                     </div>
@@ -820,7 +820,8 @@
                                                     <button type="submit" class="btn btn-primary px-4">Sign In</button>
 
                                                     <div class="signWithGoogle">
-                                                        <a href="{{route('auth.google')}}" class="Googleimg" class="GoogleImg">
+                                                        <a href="{{ route('auth.google') }}" class="Googleimg"
+                                                            class="GoogleImg">
                                                             <img src="{{ asset('assets/images/google.png') }}"
                                                                 alt=""> Sign in with Google</a>
                                                     </div>

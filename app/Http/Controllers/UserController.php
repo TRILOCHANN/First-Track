@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Mail\SendForgotPassword;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Mail;
-use App\mail\SendForgotPassword;
-use App\Mail\SendForgotPassword as MailSendForgotPassword;
 
 class UserController extends Controller
 {
@@ -77,15 +76,29 @@ class UserController extends Controller
 
             // Forgot mail
 
-            public function sendForgotMail(Request $request){
+            public function sendMailToUser(Request $request){
                 $encryptEmail = Crypt::encryptString($request->email);
-                $link = route('user.forgot.password',['email'=> urlencode($encryptEmail)]);
-                Mail::to($request->email)->send(new MailSendForgotPassword($link));
+                $link = url('/user-forgot-password',['email'=> urlencode($encryptEmail)]);
+                Mail::to($request->email)->send(new SendForgotPassword($link));
                 return redirect()->route('login')->with('success','Check your email and reset your password');
             }
 
             public function UserForgotPassword($email){
                 $email = Crypt::decryptString(urldecode($email));
-                return view('mail.reset-password',compact('email')) ;
+                return view('forgotPassword.set-forgot-password',compact('email')) ;
+            }
+
+            public function SetPassword(Request $request){
+                $validateData = $request->validate([
+                'email' =>'required|email',
+                'password' =>'required|string|min:3|confirmed',
+            ]);
+                $user = User::where('email', $request->email)->first();
+                if($user){
+                     $user->password = Hash::make($request->password);
+                     if($user->save()){
+                        return redirect()->route('login');
+                     }
+                }
             }
 }

@@ -15,12 +15,13 @@ Route::view('/', 'loginDashboard.login')->name('login');
 Route::post('/logindata','login')->name('logindata');
 Route::get('/logincheck','dashboard')->name('dashboard');
 
-//Reset password
-Route::view('/send-reset-mail','forgot_password.send-reset-mail');
-Route::post('/send-forgot-mail','sendForgotMail');
-Route::get('user-forgot-password/{email}','UserForgotPassword')->name('user.forgot.password');
+//Send mail To user Reset password
+Route::view('/forgot-password-fild','forgotPassword.forgotPassword-email-fild');
+Route::post('/send-forgot-mail','sendMailToUser');
+Route::get('user-forgot-password/{email}','UserForgotPassword');
+Route::post('user-set-password','SetPassword');
 
-//Loout
+//Logout
 Route::get('/logout','logout')->name('logout');
 
 });
@@ -31,6 +32,7 @@ Route::controller(RegistrationEmailVarification::class)->group(function(){
     Route::get('/email/verify/{id}/{hash}','verifyLink')->name('verification.verify')->middleware('signed');
 });
 
+//Google with login and Registration
 Route::controller(SocialiteController::class)->group(function(){
     Route::get('auth/google','googleLogin')->name('auth.google');
     Route::get('google-with-registration','googleWithAuthentication')->name('auth.googleAuthentication');
